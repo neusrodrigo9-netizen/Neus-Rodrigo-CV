@@ -1,0 +1,211 @@
+
+:root {
+    --granate: #5f0c0c;
+    --granate-suave: #7a1e1e;
+    --complementario: #3f5c58;   
+    --beige: #f4f1ea;
+    --gris-texto: #2f2f2f;
+    --card: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* TIPOGRAFÍA */
+body {
+    background-color: var(--beige);
+    font-family: "Helvetica Neue", sans-serif;
+    color: var(--gris-texto);
+    transition: 0.3s ease;
+}
+
+/* TITULOS */
+h1, h2, h3, h4, .nom h2 {
+    font-family: "the-seasons", serif;
+    letter-spacing: 1px;
+}
+
+/* CONTENEDOR */
+
+.cv-container {
+    display: flex;
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* COLUMNAS */
+.left-column {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.right-column {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+/* FOTO */
+
+.photo {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid var(--granate);
+    transition: 0.4s ease;
+}
+
+.photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* SECCIONES */
+
+section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    transition: 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-4px);
+}
+
+
+/* NOMBRE */
+
+.nom h2 {
+    font-size: 2.6rem;
+    color: var(--granate);
+}
+
+.subtitle {
+    font-style: italic;
+    color: var(--complementario);
+    margin-top: 5px;
+}
+
+/* TITULOS SECCIÓN */
+
+.contacto h2,
+.habilidades h2,
+.formacion-title,
+.experience-group h2,
+.idiomas-title {
+    color: var(--granate);
+    margin-bottom: 10px;
+}
+
+/* INTERACTIVO */
+
+.toggle-title {
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.toggle-title:hover {
+    color: var(--complementario);
+}
+
+/* Cursor al presionar */
+.toggle-title:active {
+    cursor: grabbing;
+}
+
+/* Toggle */
+.toggle-content {
+    display: none;
+}
+
+.toggle-content.visible {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-8px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* HABILIDADES JERARQUIZADAS */
+
+.habilidades .info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.category {
+    font-weight: bold;
+    color: var(--complementario);
+    margin-top: 10px;
+    border-left: 4px solid var(--granate);
+    padding-left: 8px;
+}
+
+/* Badges */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skills span {
+    background: var(--granate);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.skills span:hover {
+    background: var(--complementario);
+    transform: scale(1.05);
+}
+
+/* IDIOMAS */
+
+.idioma {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: var(--granate);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .cv-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .left-column,
+    .right-column {
+        width: 100%;
+    }
+}
